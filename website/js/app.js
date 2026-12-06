@@ -7,7 +7,10 @@
  * Techno India University, Kolkata (CSE)
  */
 
-const API_BASE = "http://localhost:8000";
+const API_BASE =
+  window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+    ? (window.location.port === "8000" ? "" : "http://localhost:8000")
+    : "";
 const historyItems = [];
 let predictionTotal = 0;
 let currentTrendTab = "hourly";
@@ -148,14 +151,14 @@ async function checkApi() {
 
     if (data.status === "healthy") {
       statusBadge.classList.remove("offline");
-      statusText.textContent = "API connected (port 8000)";
+      statusText.textContent = API_BASE ? "API connected (port 8000)" : "API connected (Live)";
       return true;
     } else {
       throw new Error("Unhealthy status");
     }
   } catch (error) {
     statusBadge.classList.add("offline");
-    statusText.textContent = "API offline (FastAPI port 8000)";
+    statusText.textContent = API_BASE ? "API offline (FastAPI port 8000)" : "API offline";
     return false;
   }
 }
@@ -312,7 +315,7 @@ async function submitSolarPrediction() {
     resultBox.innerHTML = `
       <div class="result-error">
         <strong>Prediction Failed:</strong> ${escapeHtml(err.message)}<br>
-        <small style="color: var(--text-muted); display: block; margin-top: 4px;">FastAPI server on <code>${API_BASE}</code></small>
+        <small style="color: var(--text-muted); display: block; margin-top: 4px;">FastAPI server on <code>${API_BASE || window.location.origin}</code></small>
       </div>
     `;
     checkApi();
@@ -420,7 +423,7 @@ async function submitWindPrediction() {
     resultBox.innerHTML = `
       <div class="result-error">
         <strong>Prediction Failed:</strong> ${escapeHtml(err.message)}<br>
-        <small style="color: var(--text-muted); display: block; margin-top: 4px;">FastAPI server on <code>${API_BASE}</code></small>
+        <small style="color: var(--text-muted); display: block; margin-top: 4px;">FastAPI server on <code>${API_BASE || window.location.origin}</code></small>
       </div>
     `;
     checkApi();

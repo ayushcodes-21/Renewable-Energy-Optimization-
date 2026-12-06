@@ -17,6 +17,7 @@ import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -135,8 +136,8 @@ class WindInput(BaseModel):
     wind_speed: Optional[float] = Field(None, ge=0, le=45, description="Wind Speed at Hub Height in m/s (0 to 45)")
 
 
-@app.get("/")
-def home():
+@app.get("/api/info")
+def api_info():
     return {
         "system": "RenewableAI Prediction & Telemetry API",
         "version": "2.0.0",
@@ -489,4 +490,9 @@ def get_cv_samples():
         }
         for c in CLASS_NAMES
     ]
+
+
+WEBSITE_DIR = os.path.join(BASE_DIR, "website")
+if os.path.isdir(WEBSITE_DIR):
+    app.mount("/", StaticFiles(directory=WEBSITE_DIR, html=True), name="website")
 
