@@ -2,546 +2,720 @@
 <html lang="en">
 
 <head>
-    <meta charset="utf-8">
-    <title>iEnergy</title>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="" name="keywords">
-    <meta content="" name="description">
-
-    <!-- Favicon -->
-    <link href="img/favicon.ico" rel="icon">
-
-    <!-- Google Web Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet"> 
-
-    <!-- Icon Font Stylesheet -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
-
-    <!-- Libraries Stylesheet -->
-    <link href="lib/animate/animate.min.css" rel="stylesheet">
-    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-    <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
-
-    <!-- Customized Bootstrap Stylesheet -->
-    <link href="css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Template Stylesheet -->
-    <link href="css/style.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="RenewableAI: Solar and wind energy generation telemetry and machine-learning prediction system. Developed at Techno India University, Kolkata.">
+  <title>RenewableAI | Solar & Wind Generation Telemetry</title>
+  <link rel="stylesheet" href="css/style.css?v=3.0">
 </head>
 
 <body>
-    <!-- Spinner Start -->
-    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
-        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
-            <span class="sr-only">Loading...</span>
-        </div>
+  <!-- System Masthead -->
+  <header class="site-header">
+    <div class="brand-wrapper">
+      <a class="brand" href="#workbench" aria-label="RenewableAI Telemetry">
+        <span class="brand-mark">R</span>
+        <span>Renewable<strong>AI</strong></span>
+      </a>
+      <span class="brand-meta">
+        Techno India University, Kolkata<br>
+        Department of CSE • BTech Project
+      </span>
     </div>
-    <!-- Spinner End -->
-
-
-    <!-- Navbar Start -->
-    <nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top p-0">
-        <a href="index.html" class="navbar-brand d-flex align-items-center border-end px-4 px-lg-5">
-            <h2 class="m-0 text-primary">iEnergy</h2>
-        </a>
-        <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarCollapse">
-            <div class="navbar-nav ms-auto p-4 p-lg-0">
-                <a href="index.html" class="nav-item nav-link active">Home</a>
-                <a href="" class="nav-item nav-link">About</a>
-                <a href="" class="nav-item nav-link">Service</a>
-                <!-- <a href="project.html" class="nav-item nav-link">Project</a> -->
-                <div class="nav-item dropdown">
-                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Predictors</a>
-                    <div class="dropdown-menu bg-light m-0">
-                        <a href="404.html" class="dropdown-item">Solar Energy Predcitor</a>
-                        <a href="404_wind.html" class="dropdown-item">Wind Energy Predcitor</a>
-                    </div>
-                </div>
-                <a href="" class="nav-item nav-link">Contact</a>
-            </div>
-            <!-- <a href="" class="btn btn-primary rounded-0 py-4 px-lg-5 d-none d-lg-block">Get A Quote<i class="fa fa-arrow-right ms-3"></i></a> -->
-        </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav" id="mainNav">
+      <a href="#workbench">Console</a>
+      <a href="#dynamics">Grid Dynamics</a>
+      <a href="#smartgrid">Smart Grid RL</a>
+      <a href="#maintenance">Predictive CV</a>
+      <a href="#benchmark">ML Benchmarks</a>
+      <a href="#methodology">Methodology</a>
+      <a href="#colophon" class="nav-cta">System Info</a>
     </nav>
-    <!-- Navbar End -->
+  </header>
 
-
-    <!-- Carousel Start -->
-    <div class="container-fluid p-0 pb-5 wow fadeIn" data-wow-delay="0.1s">
-        <div class="owl-carousel header-carousel position-relative">
-            <div class="owl-carousel-item position-relative" data-dot="<img src='img/carousel-1.jpg'>">
-                <img class="img-fluid" src="img/carousel-1.jpg" alt="">
-                <div class="owl-carousel-inner">
-                    <div class="container">
-                        <div class="row justify-content-start">
-                            <div class="col-10 col-lg-8">
-                                <h1 class="display-2 text-white animated slideInDown">Pioneers Of Solar And Wind Energy</h1>
-                                <p class="fs-5 fw-medium text-white mb-4 pb-3">Solar energy is one of several sustainable sources that is becoming increasingly important in the energy sector due to its potential to cut carbon emissions and counteract growing electricity prices.</p>
-                                <a href="" class="btn btn-primary rounded-pill py-3 px-5 animated slideInLeft">Read More</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="owl-carousel-item position-relative" data-dot="<img src='img/carousel-2.jpg'>">
-                <img class="img-fluid" src="img/carousel-2.jpg" alt="">
-                <div class="owl-carousel-inner">
-                    <div class="container">
-                        <div class="row justify-content-start">
-                            <div class="col-10 col-lg-8">
-                                <h1 class="display-2 text-white animated slideInDown">Pioneers Of Solar And Wind Energy</h1>
-                                <p class="fs-5 fw-medium text-white mb-4 pb-3">There are numerous ways to classify solar energy forecasts. The persistence or
-                                    smart persistence model, which forecasts future power generation over a limited
-                                    time period using existing data, is the simplest way. This technique
-                                    can be used to establish a benchmark by which other forecasting techniques
-                                    can be evaluate</p>
-                                <a href="" class="btn btn-primary rounded-pill py-3 px-5 animated slideInLeft">Read More</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="owl-carousel-item position-relative" data-dot="<img src='img/carousel-3.jpg'>">
-                <img class="img-fluid" src="img/carousel-3.jpg" alt="">
-                <div class="owl-carousel-inner">
-                    <div class="container">
-                        <div class="row justify-content-start">
-                            <div class="col-10 col-lg-8">
-                                <h1 class="display-2 text-white animated slideInDown">Pioneers Of Solar And Wind Energy</h1>
-                                <p class="fs-5 fw-medium text-white mb-4 pb-3">Along with the increasing and urgent abandonment of fossil fuels and the development of sustainable methods for energy obtainment, the need has risen for new ways of measuring, predicting and choosing the best renewable alternatives available to generate electricity.</p>
-                                <a href="" class="btn btn-primary rounded-pill py-3 px-5 animated slideInLeft">Read More</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <!-- Live Telemetry Status Bar -->
+  <div class="telemetry-strip" aria-label="System telemetry status">
+    <div class="telemetry-cell">
+      <span class="telemetry-label">Backend Inference API</span>
+      <span class="telemetry-val api-status" id="apiStatus">
+        <span class="status-dot"></span>
+        <span id="apiStatusText">Checking port 8000…</span>
+      </span>
     </div>
-    <!-- Carousel End -->
-
-
-    <!-- About Start -->
-    <div class="container-fluid bg-light overflow-hidden my-5 px-lg-0">
-        <div class="container about px-lg-0">
-            <div class="row g-0 mx-lg-0">
-                <div class="col-lg-6 ps-lg-0 wow fadeIn" data-wow-delay="0.1s" style="min-height: 400px;">
-                    <div class="position-relative h-100">
-                        <img class="position-absolute img-fluid w-100 h-100" src="img/about.jpg" style="object-fit: cover;" alt="">
-                    </div>
-                </div>
-                <div class="col-lg-6 about-text py-5 wow fadeIn" data-wow-delay="0.5s">
-                    <div class="p-lg-5 pe-lg-0">
-                        <h6 class="text-primary">About Us</h6>
-                        <h1 class="mb-4">Prediction using Deep learning and Machine learning models</h1>
-                        <p>Our project aims to predict real-time solar and wind energy based on the current timestamp and corresponding solar and wind profiles using ML and DL models. Accuracy, mean square error, root mean square error, mean absolute error are calculated for each algorithm and different hyperparameters and the best one is chosen.</p>
-                        <p><i class="fa fa-check-circle text-primary me-3"></i>Solar energy prediction</p>
-                        <p><i class="fa fa-check-circle text-primary me-3"></i>Wind energy prediction</p>
-                        <!-- <p><i class="fa fa-check-circle text-primary me-3"></i>Tempor erat elitr rebum at clita</p> -->
-                        <a href="" class="btn btn-primary rounded-pill py-3 px-5 mt-3">Explore More</a>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="telemetry-cell">
+      <span class="telemetry-label">Pillar 1: Solar AI Regressor</span>
+      <span class="telemetry-val mono">R² = 0.8982 <small style="font-size:0.75rem; color:var(--ink-faint);">(MAE 5,021 MW)</small></span>
     </div>
-    <!-- About End -->
-
-
-    <!-- Service Start -->
-    <div class="container-xxl py-5">
-        <div class="container">
-            <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
-                <h6 class="text-primary">Our Services</h6>
-                <h1 class="mb-4">We Are Pioneers In The World Of Renewable Energy</h1>
-            </div>
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="service-item rounded overflow-hidden">
-                        <img class="img-fluid" src="img/img-600x400-1.jpg" alt="">
-                        <div class="position-relative p-4 pt-0">
-                            <div class="service-icon">
-                                <i class="fa fa-solar-panel fa-3x"></i>
-                            </div>
-                            <h4 class="mb-3">Solar Energy</h4>
-                            <p>Predicting solar energy for 7 days ahead ahead of current timestamp and a numeric value corresponding to solar profile input.</p>
-                            <a class="small fw-medium" href="404.html">Read More<i class="fa fa-arrow-right ms-2"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="service-item rounded overflow-hidden">
-                        <img class="img-fluid" src="img/img-600x400-2.jpg" alt="">
-                        <div class="position-relative p-4 pt-0">
-                            <div class="service-icon">
-                                <i class="fa fa-wind fa-3x"></i>
-                            </div>
-                            <h4 class="mb-3">Wind Energy</h4>
-                            <p>Predicting wind energy for 7 days ahead ahead of current timestamp and a numeric value corresponding to wind profile input.</p>
-                           <!-- <a href="404.html" class="dropdown-item">404 Page</a>-->
-                            <a class="small fw-medium" href="404_wind.html">Read More<i class="fa fa-arrow-right ms-2"></i></a>
-                        </div>
-                    </div>
-                </div>
-               <!-- <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.5s">
-                    <div class="service-item rounded overflow-hidden">
-                        <img class="img-fluid" src="img/img-600x400-3.jpg" alt="">
-                        <div class="position-relative p-4 pt-0">
-                            <div class="service-icon">
-                                <i class="fa fa-lightbulb fa-3x"></i>
-                            </div>
-                            <h4 class="mb-3">Hydropower Plants</h4>
-                            <p>Stet stet justo dolor sed duo. Ut clita sea sit ipsum diam lorem diam.</p>
-                            <a class="small fw-medium" href="">Read More<i class="fa fa-arrow-right ms-2"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="service-item rounded overflow-hidden">
-                        <img class="img-fluid" src="img/img-600x400-4.jpg" alt="">
-                        <div class="position-relative p-4 pt-0">
-                            <div class="service-icon">
-                                <i class="fa fa-solar-panel fa-3x"></i>
-                            </div>
-                            <h4 class="mb-3">Solar Panels</h4>
-                            <p>Stet stet justo dolor sed duo. Ut clita sea sit ipsum diam lorem diam.</p>
-                            <a class="small fw-medium" href="">Read More<i class="fa fa-arrow-right ms-2"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="service-item rounded overflow-hidden">
-                        <img class="img-fluid" src="img/img-600x400-5.jpg" alt="">
-                        <div class="position-relative p-4 pt-0">
-                            <div class="service-icon">
-                                <i class="fa fa-wind fa-3x"></i>
-                            </div>
-                            <h4 class="mb-3">Wind Turbines</h4>
-                            <p>Stet stet justo dolor sed duo. Ut clita sea sit ipsum diam lorem diam.</p>
-                            <a class="small fw-medium" href="">Read More<i class="fa fa-arrow-right ms-2"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.5s">
-                    <div class="service-item rounded overflow-hidden">
-                        <img class="img-fluid" src="img/img-600x400-6.jpg" alt="">
-                        <div class="position-relative p-4 pt-0">
-                            <div class="service-icon">
-                                <i class="fa fa-lightbulb fa-3x"></i>
-                            </div>
-                            <h4 class="mb-3">Hydropower Plants</h4>
-                            <p>Stet stet justo dolor sed duo. Ut clita sea sit ipsum diam lorem diam.</p>
-                            <a class="small fw-medium" href="">Read More<i class="fa fa-arrow-right ms-2"></i></a>
-                        </div>
-                    </div>
-                </div> -->
-            </div>
-        </div>
+    <div class="telemetry-cell">
+      <span class="telemetry-label">Pillar 2: Wind Regressor</span>
+      <span class="telemetry-val mono">R² = 0.9776 <small style="font-size:0.75rem; color:var(--ink-faint);">(MAE 776 MW)</small></span>
     </div>
-    <!-- Service End -->
-
-
-    <!-- Feature Start -->
-    <div class="container-fluid bg-light overflow-hidden my-5 px-lg-0">
-        <div class="container feature px-lg-0">
-            <div class="row g-0 mx-lg-0">
-                <div class="col-lg-6 feature-text py-5 wow fadeIn" data-wow-delay="0.1s">
-                    <div class="p-lg-5 ps-lg-0">
-                        <h6 class="text-primary">Why Choose Us!</h6>
-                        <h1 class="mb-4">Advantages of the product</h1>
-                        <p class="mb-4 pb-2">By having more accurate weather predictions, grid supply can be predicted more accurately.
-                            The variability of sunlight is unavoidable, but its unpredictability can be diminished.
-                            Application of our project can be used to reduce costs related to excess energy storage and deficit energy production.
-                            Power output prediction can  increase the accuracy of this forecasting by up to 30%.
-                            Forecasting solar power [5] is therefore becoming more and more crucial for grid stability, ideal unit commitment, and economical dis-
-                            patch. We use machine learning approaches to sort among exceptional solar
-                            radiation forecasting algorithms in order to solve the issue. Different regression
-                            algorithms, such as support vector machines with different kernel functions
-                            and linear least squares, are investigated for creating prediction models.
-                            </p>
-                        <div class="row g-4">
-                            <!-- <div class="col-6">
-                                <div class="d-flex align-items-center">
-                                    <div class="btn-lg-square bg-primary rounded-circle">
-                                        <i class="fa fa-check text-white"></i>
-                                    </div>
-                                    <div class="ms-4">
-                                        <p class="mb-0">Quality</p>
-                                        <h5 class="mb-0">Services</h5>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-6">
-                                <div class="d-flex align-items-center">
-                                    <div class="btn-lg-square bg-primary rounded-circle">
-                                        <i class="fa fa-user-check text-white"></i>
-                                    </div>
-                                    <div class="ms-4">
-                                        <p class="mb-0">Expert</p>
-                                        <h5 class="mb-0">Workers</h5>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-6">
-                                <div class="d-flex align-items-center">
-                                    <div class="btn-lg-square bg-primary rounded-circle">
-                                        <i class="fa fa-drafting-compass text-white"></i>
-                                    </div>
-                                    <div class="ms-4">
-                                        <p class="mb-0">Free</p>
-                                        <h5 class="mb-0">Consultation</h5>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-6">
-                                <div class="d-flex align-items-center">
-                                    <div class="btn-lg-square bg-primary rounded-circle">
-                                        <i class="fa fa-headphones text-white"></i>
-                                    </div>
-                                    <div class="ms-4">
-                                        <p class="mb-0">Customer</p>
-                                        <h5 class="mb-0">Support</h5>
-                                    </div>
-                                </div>
-                            </div> -->
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6 pe-lg-0 wow fadeIn" data-wow-delay="0.5s" style="min-height: 400px;">
-                    <div class="position-relative h-100">
-                        <img class="position-absolute img-fluid w-100 h-100" src="img/feature.jpg" style="object-fit: cover;" alt="">
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="telemetry-cell">
+      <span class="telemetry-label">Pillar 3: Smart Grid RL</span>
+      <span class="telemetry-val mono">Q-Learning <small style="font-size:0.75rem; color:var(--ink-faint);">(Active EMS)</small></span>
     </div>
-    <!-- Feature End -->
-
-
-
-    <!-- Quote Start -->
-    <div class="container-fluid bg-light overflow-hidden my-5 px-lg-0">
-        <div class="container quote px-lg-0">
-            <div class="row g-0 mx-lg-0">
-                <div class="col-lg-6 ps-lg-0 wow fadeIn" data-wow-delay="0.1s" style="min-height: 400px;">
-                    <div class="position-relative h-100">
-                        <img class="position-absolute img-fluid w-100 h-100" src="img/quote.jpg" style="object-fit: cover;" alt="">
-                    </div>
-                </div>
-                <div class="col-lg-6 quote-text py-5 wow fadeIn" data-wow-delay="0.5s">
-                    <div class="p-lg-5 pe-lg-0">
-                        <!-- <h6 class="text-primary">Free Quote</h6> -->
-                        <h1 class="mb-4">Contact Us</h1>
-                        <p class="mb-4 pb-2">Enter your details</p>
-                        <form>
-                            <div class="row g-3">
-                                <div class="col-12 col-sm-6">
-                                    <input type="text" class="form-control border-0" placeholder="Your Name" style="height: 55px;">
-                                </div>
-                                <div class="col-12 col-sm-6">
-                                    <input type="email" class="form-control border-0" placeholder="Your Email" style="height: 55px;">
-                                </div>
-                                <div class="col-12 col-sm-6">
-                                    <input type="text" class="form-control border-0" placeholder="Your Mobile" style="height: 55px;">
-                                </div>
-                                <!-- <div class="col-12 col-sm-6">
-                                    <select class="form-select border-0" style="height: 55px;">
-                                        <option selected>Select A Service</option>
-                                        <option value="1">Service 1</option>
-                                        <option value="2">Service 2</option>
-                                        <option value="3">Service 3</option>
-                                    </select>
-                                </div> -->
-                                <div class="col-12">
-                                    <textarea class="form-control border-0" placeholder="Special Note"></textarea>
-                                </div>
-                                <div class="col-12">
-                                    <button class="btn btn-primary rounded-pill py-3 px-5" type="submit">Submit</button>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="telemetry-cell">
+      <span class="telemetry-label">Pillar 4: Predictive CV</span>
+      <span class="telemetry-val mono">100% Acc <small style="font-size:0.75rem; color:var(--ink-faint);">(Heatmap Engine)</small></span>
     </div>
-    <!-- Quote End -->
-
-
-    <!-- Team Start -->
-    <div class="container-xxl py-5">
-        <div class="container">
-            <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
-                <h6 class="text-primary">Team Member</h6>
-                <h1 class="mb-4">Experienced Team Members</h1>
-            </div>
-            <div class="row g-4">
-                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="team-item rounded overflow-hidden">
-                        <div class="d-flex">
-                            <img class="img-fluid w-75" src="img/team-1.jpeg" alt="">
-                            <div class="team-social w-25">
-                                <a class="btn btn-lg-square btn-outline-primary rounded-circle mt-3" href=""><i class="fab fa-facebook-f"></i></a>
-                                <a class="btn btn-lg-square btn-outline-primary rounded-circle mt-3" href=""><i class="fab fa-twitter"></i></a>
-                                <a class="btn btn-lg-square btn-outline-primary rounded-circle mt-3" href=""><i class="fab fa-instagram"></i></a>
-                            </div>
-                        </div>
-                        <div class="p-4">
-                            <h5>Sonanshi Goel</h5>
-                            <span>Student</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="team-item rounded overflow-hidden">
-                        <div class="d-flex">
-                            <img class="img-fluid w-75" src="img/team-2.jpeg" alt="">
-                            <div class="team-social w-25">
-                                <a class="btn btn-lg-square btn-outline-primary rounded-circle mt-3" href=""><i class="fab fa-facebook-f"></i></a>
-                                <a class="btn btn-lg-square btn-outline-primary rounded-circle mt-3" href=""><i class="fab fa-twitter"></i></a>
-                                <a class="btn btn-lg-square btn-outline-primary rounded-circle mt-3" href=""><i class="fab fa-instagram"></i></a>
-                            </div>
-                        </div>
-                        <div class="p-4">
-                            <h5>Mehak Aggarwal</h5>
-                            <span>Student</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="team-item rounded overflow-hidden">
-                        <div class="d-flex">
-                            <img class="img-fluid w-75" src="img/team-3.jpeg" alt="">
-                            <div class="team-social w-25">
-                                <a class="btn btn-lg-square btn-outline-primary rounded-circle mt-3" href=""><i class="fab fa-facebook-f"></i></a>
-                                <a class="btn btn-lg-square btn-outline-primary rounded-circle mt-3" href=""><i class="fab fa-twitter"></i></a>
-                                <a class="btn btn-lg-square btn-outline-primary rounded-circle mt-3" href=""><i class="fab fa-instagram"></i></a>
-                            </div>
-                        </div>
-                        <div class="p-4">
-                            <h5>Shambhavi Rai</h5>
-                            <span>Student</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
-                    <div class="team-item rounded overflow-hidden">
-                        <div class="d-flex">
-                            <img class="img-fluid w-75" src="img/team-4.jpeg" alt="">
-                            <div class="team-social w-25">
-                                <a class="btn btn-lg-square btn-outline-primary rounded-circle mt-3" href=""><i class="fab fa-facebook-f"></i></a>
-                                <a class="btn btn-lg-square btn-outline-primary rounded-circle mt-3" href=""><i class="fab fa-twitter"></i></a>
-                                <a class="btn btn-lg-square btn-outline-primary rounded-circle mt-3" href=""><i class="fab fa-instagram"></i></a>
-                            </div>
-                        </div>
-                        <div class="p-4">
-                            <h5>Princy Singhal</h5>
-                            <span>Student</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="telemetry-cell">
+      <span class="telemetry-label">Historical Dataset</span>
+      <span class="telemetry-val mono">12,984 <small style="font-size:0.75rem; color:var(--ink-faint);">India records</small></span>
     </div>
-    <!-- Team End -->
+  </div>
 
-
-
-    <!-- Footer Start -->
-    <div class="container-fluid bg-dark text-body footer mt-5 pt-5 wow fadeIn" data-wow-delay="0.1s">
-        <div class="container py-5">
-            <div class="row g-5">
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="text-white mb-4">Address</h5>
-                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>James Church, New Church Rd, Opp. St, Kashmere Gate, New Delhi, Delhi 110006</p>
-                    <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+919582305306</p>
-                    <p class="mb-2"><i class="fa fa-envelope me-3"></i>https://www.igdtuw.ac.in</p>
-                    <div class="d-flex pt-2">
-                        <a class="btn btn-square btn-outline-light btn-social" href=""><i class="fab fa-twitter"></i></a>
-                        <a class="btn btn-square btn-outline-light btn-social" href=""><i class="fab fa-facebook-f"></i></a>
-                        <a class="btn btn-square btn-outline-light btn-social" href=""><i class="fab fa-youtube"></i></a>
-                        <a class="btn btn-square btn-outline-light btn-social" href=""><i class="fab fa-linkedin-in"></i></a>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="text-white mb-4">Quick Links</h5>
-                    <a class="btn btn-link" href="">About Us</a>
-                    <a class="btn btn-link" href="">Contact Us</a>
-                    <a class="btn btn-link" href="">Our Services</a>
-                    <a class="btn btn-link" href="">Terms & Condition</a>
-                    <a class="btn btn-link" href="">Support</a>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="text-white mb-4">Project Gallery</h5>
-                    <div class="row g-2">
-                        <div class="col-4">
-                            <img class="img-fluid rounded" src="img/gallery-1.jpg" alt="">
-                        </div>
-                        <div class="col-4">
-                            <img class="img-fluid rounded" src="img/gallery-2.jpg" alt="">
-                        </div>
-                        <div class="col-4">
-                            <img class="img-fluid rounded" src="img/gallery-3.jpg" alt="">
-                        </div>
-                        <div class="col-4">
-                            <img class="img-fluid rounded" src="img/gallery-4.jpg" alt="">
-                        </div>
-                        <div class="col-4">
-                            <img class="img-fluid rounded" src="img/gallery-5.jpg" alt="">
-                        </div>
-                        <div class="col-4">
-                            <img class="img-fluid rounded" src="img/gallery-6.jpg" alt="">
-                        </div>
-                    </div>
-                </div>
-                <!-- <div class="col-lg-3 col-md-6">
-                    <h5 class="text-white mb-4">Newsletter</h5>
-                    <p>Dolor amet sit justo amet elitr clita ipsum elitr est.</p>
-                    <div class="position-relative mx-auto" style="max-width: 400px;">
-                        <input class="form-control border-0 w-100 py-3 ps-4 pe-5" type="text" placeholder="Your email">
-                        <button type="button" class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2">SignUp</button>
-                    </div>
-                </div> -->
-            </div>
+  <main class="layout-container">
+    <!-- Context Header -->
+    <section class="workbench-intro" id="workbench">
+      <div>
+        <h1>Renewable Energy Optimization<br><span>Solar & Wind Prediction Terminal</span></h1>
+        <p class="intro-desc" style="margin-top: 12px;">
+          An academic platform implementing the full 4-pillar framework:
+          <strong>Pillar 1 (Solar Weather AI)</strong>, <strong>Pillar 2 (Wind Regression)</strong>, <strong>Pillar 3 (Smart Grid RL Dispatch)</strong>, and <strong>Pillar 4 (Predictive Maintenance CV)</strong>.
+        </p>
+      </div>
+      <div>
+        <div class="intro-meta">
+          <span>Framework: Renewable Energy Optimization</span>
+          <span>Scope: All 4 Pillars Active</span>
+          <span>Environment: Python 3.14 / FastAPI</span>
         </div>
-        <div class="container">
-            <div class="copyright">
-                <div class="row">
-                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                        &copy; <a href="#">iEnergy</a>, All Right Reserved.
-                    </div>
-                    <!-- <div class="col-md-6 text-center text-md-end">
-                        /*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
-                        <!-- Designed By <a href="https://htmlcodex.com">HTML Codex</a>
-                        <br>Distributed By: <a href="https://themewagon.com" target="_blank">ThemeWagon</a>
-                    </div> --> 
+      </div>
+    </section>
+
+    <!-- Operational Split Console -->
+    <section class="console-section" aria-label="Inference console and telemetry ledger">
+      <div class="console-split">
+        <!-- Left: Input Control Terminal -->
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Inference Input Terminal</span>
+            <span class="mono" style="font-size: 0.72rem; color: var(--ink-faint);">Scikit-Learn Random Forest Regressors</span>
+          </div>
+          <div class="panel-body">
+            <!-- Solar Input Form (Pillar 1) -->
+            <form class="form-unit" id="solarForm">
+              <div class="input-header">
+                <label>Pillar 1: Solar Power Forecasting</label>
+                <span class="badge-tag tag-solar" id="solarBadge">Weather-Driven AI</span>
+              </div>
+
+              <!-- Solar Input Mode Toggle -->
+              <div class="mode-toggle-group">
+                <button type="button" class="mode-toggle-btn active" id="btnSolarModeWeather" onclick="setSolarMode('weather')">
+                  🌤️ Meteorological Weather
+                </button>
+                <button type="button" class="mode-toggle-btn" id="btnSolarModeProfile" onclick="setSolarMode('profile')">
+                  ⚡ Capacity Profile
+                </button>
+              </div>
+
+              <!-- Container A: Direct Weather Parameters -->
+              <div id="solarWeatherContainer">
+                <div class="weather-grid-inputs">
+                  <div class="weather-field">
+                    <label for="solarRadiation">
+                      <span>Solar Irradiance (GHI)</span>
+                      <strong id="valSolarRad">650 W/m²</strong>
+                    </label>
+                    <input id="solarRadiation" type="number" min="0" max="1200" step="10" value="650" required>
+                  </div>
+                  <div class="weather-field">
+                    <label for="solarTemperature">
+                      <span>Ambient Temperature</span>
+                      <strong id="valSolarTemp">22.0 °C</strong>
+                    </label>
+                    <input id="solarTemperature" type="number" min="-25" max="50" step="0.5" value="22.0" required>
+                  </div>
+                  <div class="weather-field">
+                    <label for="solarCloudCover">
+                      <span>Cloud Cover</span>
+                      <strong id="valSolarCloud">15%</strong>
+                    </label>
+                    <input id="solarCloudCover" type="number" min="0" max="100" step="5" value="15" required>
+                  </div>
+                  <div class="weather-field">
+                    <label for="solarHour">
+                      <span>Sun Hour (IST)</span>
+                      <strong id="valSolarHour">12:00 IST</strong>
+                    </label>
+                    <input id="solarHour" type="number" min="0" max="23" step="1" value="12" required>
+                  </div>
                 </div>
+
+                <div class="preset-strip">
+                  <span>India Weather Presets:</span>
+                  <button type="button" class="btn-preset" onclick="setSolarWeatherPreset(950, 36, 0, 12)">☀️ Clear Noon</button>
+                  <button type="button" class="btn-preset" onclick="setSolarWeatherPreset(620, 28, 30, 14)">⛅ Mild Sun</button>
+                  <button type="button" class="btn-preset" onclick="setSolarWeatherPreset(220, 27, 85, 13)">🌧️ Monsoon Cloud</button>
+                  <button type="button" class="btn-preset" onclick="setSolarWeatherPreset(320, 16, 15, 9)">❄️ Winter Morn</button>
+                  <button type="button" class="btn-preset" onclick="setSolarWeatherPreset(0, 24, 25, 23)">🌙 Night</button>
+                </div>
+              </div>
+
+              <!-- Container B: Capacity Factor Profile -->
+              <div id="solarProfileContainer" style="display: none;">
+                <div class="input-field-group">
+                  <input class="input-stepper" id="solarProfile" name="solar_profile" type="number" min="0" max="2"
+                    step="0.0001" value="0.2500">
+                </div>
+                <div class="preset-strip">
+                  <span>Profile Presets:</span>
+                  <button type="button" class="btn-preset" onclick="setPreset('solarProfile', 0.0800)">Dawn (0.08)</button>
+                  <button type="button" class="btn-preset" onclick="setPreset('solarProfile', 0.2500)">Noon (0.25)</button>
+                  <button type="button" class="btn-preset" onclick="setPreset('solarProfile', 0.6500)">Peak (0.65)</button>
+                </div>
+              </div>
+
+              <button class="btn-trigger btn-trigger-solar" type="submit" id="solarSubmitBtn" style="width: 100%; margin-top: 10px; justify-content: center;">
+                Forecast Solar Generation →
+              </button>
+
+              <div class="output-box" id="solarResult" aria-live="polite">
+                <span class="output-waiting">Awaiting solar input submission…</span>
+              </div>
+            </form>
+
+            <!-- Wind Input Form (Pillar 2) -->
+            <form class="form-unit" id="windForm">
+              <div class="input-header">
+                <label>Pillar 2: Wind Turbine Prediction</label>
+                <span class="badge-tag tag-wind" id="windBadge">Ensemble Regressor</span>
+              </div>
+
+              <!-- Wind Input Mode Toggle -->
+              <div class="mode-toggle-group">
+                <button type="button" class="mode-toggle-btn active" id="btnWindModeSpeed" onclick="setWindMode('speed')">
+                  💨 Wind Speed (m/s)
+                </button>
+                <button type="button" class="mode-toggle-btn" id="btnWindModeProfile" onclick="setWindMode('profile')">
+                  ⚡ Capacity Profile
+                </button>
+              </div>
+
+              <!-- Container A: Wind Speed -->
+              <div id="windSpeedContainer">
+                <div class="input-field-group">
+                  <input class="input-stepper" id="windSpeed" name="wind_speed" type="number" min="0" max="35"
+                    step="0.1" value="8.5" required>
+                </div>
+                <div class="preset-strip">
+                  <span>Speed Presets:</span>
+                  <button type="button" class="btn-preset" onclick="setPreset('windSpeed', 4.0)">🍃 Light (4 m/s)</button>
+                  <button type="button" class="btn-preset" onclick="setPreset('windSpeed', 8.5)">💨 Moderate (8.5 m/s)</button>
+                  <button type="button" class="btn-preset" onclick="setPreset('windSpeed', 12.5)">🌀 Rated (12.5 m/s)</button>
+                  <button type="button" class="btn-preset" onclick="setPreset('windSpeed', 18.0)">🌪️ Gale (18 m/s)</button>
+                </div>
+              </div>
+
+              <!-- Container B: Capacity Factor Profile -->
+              <div id="windProfileContainer" style="display: none;">
+                <div class="input-field-group">
+                  <input class="input-stepper" id="windProfile" name="wind_profile" type="number" min="0" max="2"
+                    step="0.0001" value="0.4000">
+                </div>
+                <div class="preset-strip">
+                  <span>Profile Presets:</span>
+                  <button type="button" class="btn-preset" onclick="setPreset('windProfile', 0.1500)">Gentle (0.15)</button>
+                  <button type="button" class="btn-preset" onclick="setPreset('windProfile', 0.4000)">Moderate (0.40)</button>
+                  <button type="button" class="btn-preset" onclick="setPreset('windProfile', 0.8200)">High Wind (0.82)</button>
+                </div>
+              </div>
+
+              <button class="btn-trigger btn-trigger-wind" type="submit" id="windSubmitBtn" style="width: 100%; margin-top: 10px; justify-content: center;">
+                Predict Wind Generation →
+              </button>
+
+              <div class="output-box" id="windResult" aria-live="polite">
+                <span class="output-waiting">Awaiting wind input submission…</span>
+              </div>
+            </form>
+
+            <div style="font-size: 0.72rem; color: var(--ink-faint); margin-top: 14px; font-family: var(--font-mono);">
+              ※ Note: Solar model supports direct meteorological weather parameters (Pillar 1) and capacity factors; Wind model supports hub-height velocity (Pillar 2).
             </div>
+          </div>
         </div>
+
+        <!-- Right: Telemetry Readout & Session Ledger -->
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Session Telemetry Ledger</span>
+            <span class="mono" style="font-size: 0.72rem; color: var(--ink-faint);">
+              Count: <strong id="predictionCount" style="color:var(--ink-main);">0</strong> executions
+            </span>
+          </div>
+
+          <!-- Canvas Trend Plot -->
+          <div class="chart-box">
+            <div class="chart-meta-row">
+              <h4>Prediction Sequence</h4>
+              <div class="chart-legend-inline">
+                <span class="legend-dot-solar">■ Solar (MW)</span>
+                <span class="legend-dot-wind">■ Wind (MW)</span>
+              </div>
+            </div>
+            <div class="canvas-container">
+              <canvas id="predictionChart" aria-label="Session prediction chart"></canvas>
+              <div class="chart-placeholder" id="chartEmpty">Execute an inference to plot session curve.</div>
+            </div>
+          </div>
+
+          <!-- History Table -->
+          <div class="ledger-header">
+            <h4>Prediction Audit Log</h4>
+            <button class="btn-csv" id="exportCsvBtn" onclick="exportHistoryCsv()" title="Download raw CSV log">
+              Export CSV ↓
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Source</th>
+                  <th>Input</th>
+                  <th>Output (MW)</th>
+                  <th>Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <tr>
+                  <td colspan="5" style="text-align: center; color: var(--ink-faint); padding: 24px;">No predictions
+                    generated in this session yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid Dynamics: 24h & 12m Empirical Curves -->
+    <section class="dynamics-section" id="dynamics" aria-label="Historical grid generation dynamics">
+      <div class="section-head">
+        <h2>Empirical Grid Dynamics (India)</h2>
+        <p>Synthesized from 12,984 hourly observations of India's national grid (Jan 2024–Jun 2025).</p>
+      </div>
+
+      <div class="tab-controls">
+        <button class="tab-btn active" id="tabHourly" onclick="switchTrendTab('hourly')">24-Hour Diurnal Curve (IST)</button>
+        <button class="tab-btn" id="tabMonthly" onclick="switchTrendTab('monthly')">12-Month Seasonal Synergy</button>
+      </div>
+
+      <div class="trend-canvas-container">
+        <canvas id="trendsChart" aria-label="Historical generation curve"></canvas>
+      </div>
+
+      <div class="dynamics-notes">
+        <div class="note-card">
+          <h5>Diurnal Solar Ramp</h5>
+          <p>Near-zero baseline overnight (20:00–05:00 IST), surging after 06:00 IST to an average peak of
+            <strong>48,929 MW at 12:00 IST</strong>.
+          </p>
+        </div>
+        <div class="note-card">
+          <h5>Wind Baseload Continuity</h5>
+          <p>Wind provides round-the-clock generation (7,149 to 10,508 MW average), peaking overnight to offset solar's
+            absence.</p>
+        </div>
+        <div class="note-card">
+          <h5>Monsoon-Solar Complementarity</h5>
+          <p>Solar reaches annual peaks in March (19,158 MW) during dry summer; wind surges during the July SW Monsoon
+            (17,623 MW) when solar dips (12,640 MW).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pillar 3: Smart Grid Energy Management with Reinforcement Learning -->
+    <section class="smartgrid-section" id="smartgrid" aria-label="Smart Grid RL Energy Dispatch">
+      <div class="section-head">
+        <h2>Pillar 3: Smart Grid Energy Management (RL Dispatch)</h2>
+        <p>Autonomous tabular Q-learning agent dynamically balancing battery storage (BESS), solar/wind generation, and time-of-use tariffs to eliminate peak import charges and avoid renewable curtailment.</p>
+      </div>
+
+      <!-- Simulation Controls -->
+      <div class="smartgrid-control-bar">
+        <div class="smartgrid-control-inputs">
+          <div class="smartgrid-control-item">
+            <label for="gridScenario">Grid Scenario:</label>
+            <select id="gridScenario">
+              <option value="balanced">Balanced Renewable Mix</option>
+              <option value="sunny_high_solar">Summer Midday Solar Surge</option>
+              <option value="windy_storm">Monsoon Wind Baseload Surge</option>
+            </select>
+          </div>
+          <div class="smartgrid-control-item">
+            <label for="gridInitSoc">Initial Battery SoC:</label>
+            <input type="number" id="gridInitSoc" min="10" max="95" step="5" value="40" style="width: 65px;"> %
+          </div>
+        </div>
+        <button type="button" class="btn-rl-simulate" id="btnRunGridSim" onclick="runSmartGridSimulation()">
+          <span>⚡</span> Run 24h RL Dispatch Simulation
+        </button>
+      </div>
+
+      <!-- Key Performance Telemetry Indicators -->
+      <div class="smartgrid-metrics-grid">
+        <div class="smartgrid-metric-card">
+          <div class="meta">24h Net Electricity Cost</div>
+          <div class="val" id="rlMetricCost">€12,662.20</div>
+        </div>
+        <div class="smartgrid-metric-card">
+          <div class="meta">Cost Savings vs Unmanaged</div>
+          <div class="val" id="rlMetricSavings" style="color: #047857;">+€358.80 (2.8%)</div>
+        </div>
+        <div class="smartgrid-metric-card">
+          <div class="meta">Renewable Self-Consumption</div>
+          <div class="val" id="rlMetricSelfCon">88.4%</div>
+        </div>
+        <div class="smartgrid-metric-card">
+          <div class="meta">Avoided Carbon Emissions</div>
+          <div class="val" id="rlMetricCo2">342.1 t CO₂</div>
+        </div>
+        <div class="smartgrid-metric-card">
+          <div class="meta">Ending Battery SoC</div>
+          <div class="val" id="rlMetricFinalSoc">45.0%</div>
+        </div>
+      </div>
+
+      <!-- Visual Battery Gauge & Dispatch Timeline Split -->
+      <div class="smartgrid-vis-split">
+        <!-- Left: Battery Status Widget -->
+        <div class="bess-card">
+          <span class="mono" style="font-size: 0.72rem; color: var(--ink-faint); font-weight: 700;">50 MWh BESS STORAGE</span>
+          <div class="battery-shell">
+            <div class="battery-cap"></div>
+            <div class="battery-level" id="batteryLevelBar" style="height: 40%;"></div>
+          </div>
+          <div class="battery-soc-label" id="batterySocText">40.0%</div>
+          <span class="mono" style="font-size: 0.68rem; color: var(--ink-muted); margin-top: 4px;" id="batteryStatusDesc">Safe Operating Band</span>
+          <div style="font-size: 0.65rem; color: var(--ink-faint); margin-top: 8px;">Max Power: 15 MW Inverter</div>
+        </div>
+
+        <!-- Right: 24h Dispatch Timeline Chart -->
+        <div class="chart-box" style="margin-bottom: 0;">
+          <div class="chart-meta-row">
+            <h4 id="gridChartTitle">24-Hour Smart Dispatch Trajectory</h4>
+            <div class="chart-legend-inline">
+              <span style="color: #b45309;">■ Solar (MW)</span>
+              <span style="color: #0369a1;">■ Wind (MW)</span>
+              <span style="color: #b91c1c;">■ Grid Demand (MW)</span>
+              <span style="color: #047857;">■ Battery Flow (MW)</span>
+            </div>
+          </div>
+          <div class="canvas-container" style="height: 220px;">
+            <canvas id="smartGridChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 24h Dispatch Step Table -->
+      <div class="table-wrap">
+        <table class="benchmark-table" id="smartGridTable">
+          <thead>
+            <tr>
+              <th>Hour</th>
+              <th>Solar Gen</th>
+              <th>Wind Gen</th>
+              <th>Demand Load</th>
+              <th>Tariff</th>
+              <th>RL Dispatch Decision</th>
+              <th>Battery Flow</th>
+              <th>Ending SoC</th>
+              <th>Net Grid Exchange</th>
+              <th>Hourly Savings</th>
+            </tr>
+          </thead>
+          <tbody id="smartGridTableBody">
+            <tr>
+              <td colspan="10" style="text-align: center; color: var(--ink-faint); padding: 20px;">
+                Click "Run 24h RL Dispatch Simulation" to generate full hourly dispatch plan.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pillar 4: Predictive Maintenance for Solar Panels using Computer Vision -->
+    <section class="cv-section" id="maintenance" aria-label="Solar Panel Predictive Maintenance Computer Vision">
+      <div class="section-head">
+        <h2>Pillar 4: Predictive Maintenance for Solar Panels (Computer Vision)</h2>
+        <p>Automated multi-spectral texture, gradient discontinuity, and patch-anomaly classification engine detecting micro-cracks, dust soiling, thermal hotspots, and delamination with localized bounding heatmaps.</p>
+      </div>
+
+      <div class="cv-split-grid">
+        <!-- Left Column: Image Selection & Upload Zone -->
+        <div class="panel" style="margin-bottom: 0;">
+          <div class="panel-header">
+            <span class="panel-title">Panel Imagery Input</span>
+            <span class="mono" style="font-size: 0.72rem; color: var(--ink-faint);">1-Click Samples or File Upload</span>
+          </div>
+          <div class="panel-body">
+            <!-- Benchmark Sample Selector -->
+            <label style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted); display: block; margin-bottom: 8px;">
+              Benchmark Defect Library:
+            </label>
+            <div class="cv-sample-strip">
+              <button type="button" class="btn-cv-sample active" id="btnSampleClean" onclick="loadCvSample('clean')">
+                <span>☀️ Clean Panel (Nominal)</span>
+                <span class="mono" style="font-size: 0.68rem; color: #047857;">Healthy</span>
+              </button>
+              <button type="button" class="btn-cv-sample" id="btnSampleDust" onclick="loadCvSample('dust')">
+                <span>☁️ Dust & Particulate Soiling</span>
+                <span class="mono" style="font-size: 0.68rem; color: #b45309;">-18.5% Loss</span>
+              </button>
+              <button type="button" class="btn-cv-sample" id="btnSampleCrack" onclick="loadCvSample('crack')">
+                <span>⚡ Cell Micro-Crack Fracture</span>
+                <span class="mono" style="font-size: 0.68rem; color: #d97706;">-42.0% Loss</span>
+              </button>
+              <button type="button" class="btn-cv-sample" id="btnSampleHotspot" onclick="loadCvSample('hotspot')">
+                <span>🔥 Localized Thermal Hotspot</span>
+                <span class="mono" style="font-size: 0.68rem; color: #b91c1c;">-65.0% Risk</span>
+              </button>
+              <button type="button" class="btn-cv-sample" id="btnSampleDelam" onclick="loadCvSample('delamination')">
+                <span>🧬 Snail Trails & Delamination</span>
+                <span class="mono" style="font-size: 0.68rem; color: #7c3aed;">-28.0% Loss</span>
+              </button>
+            </div>
+
+            <!-- Drag & Drop Upload Zone -->
+            <div class="cv-dropzone" onclick="$('cvFileInput').click()" id="cvDropZone">
+              <input type="file" id="cvFileInput" accept="image/*" style="display: none;" onchange="handleCvFileUpload(event)">
+              <div style="font-size: 1.4rem;">📷</div>
+              <strong style="font-size: 0.82rem; color: var(--ink-main);">Upload Custom Panel Image</strong>
+              <span>Click or Drag & Drop PNG, JPG, or WEBP</span>
+            </div>
+
+            <button type="button" class="btn-trigger btn-trigger-solar" id="btnRunCvInspect" onclick="runCvInspection()" style="width: 100%; justify-content: center;">
+              Run Computer Vision Diagnostic 🔍
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Visual Heatmap & Diagnostic Prescriptions -->
+        <div class="panel" style="margin-bottom: 0;">
+          <div class="panel-header">
+            <span class="panel-title">Computer Vision Diagnostic Readout</span>
+            <span class="mono" style="font-size: 0.72rem; color: var(--ink-faint);">Localized Anomaly Detection</span>
+          </div>
+          <div class="panel-body">
+            <!-- Image Comparison Box -->
+            <div class="cv-preview-container">
+              <div>
+                <span class="mono" style="font-size: 0.68rem; color: var(--ink-faint); display: block; margin-bottom: 4px; text-align: center;">Raw Input Image</span>
+                <div class="cv-image-box">
+                  <img id="cvRawPreview" src="img/solar_panels/sample_clean.png" alt="Raw Solar Panel Preview">
+                </div>
+              </div>
+              <div>
+                <span class="mono" style="font-size: 0.68rem; color: var(--ink-faint); display: block; margin-bottom: 4px; text-align: center;">Annotated Anomaly Heatmap</span>
+                <div class="cv-image-box">
+                  <img id="cvAnnotatedPreview" src="img/solar_panels/sample_clean.png" alt="Annotated Anomaly Heatmap">
+                </div>
+              </div>
+            </div>
+
+            <!-- Detailed Telemetry Result Box -->
+            <div class="cv-results-card" id="cvResultCard">
+              <div class="output-value-row">
+                <div>
+                  <span class="output-meta">CLASSIFIED CONDITION</span>
+                  <div class="output-stat" id="cvDefectLabel" style="font-size: 1.25rem;">Clean & Nominal (Healthy)</div>
+                </div>
+                <div style="text-align: right;">
+                  <span class="output-meta">CONFIDENCE</span>
+                  <div class="mono" id="cvConfidence" style="font-weight: 700; font-size: 1.15rem; color: #047857;">100.0%</div>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
+                <span class="cv-severity-badge" id="cvSeverityBadge" style="background-color: #d1fae5; color: #065f46;">Severity: Nominal (Normal)</span>
+                <span class="cv-severity-badge" id="cvEfficiencyLossBadge" style="background-color: #fee2e2; color: #991b1b;">Efficiency Loss: 0.0%</span>
+                <span class="cv-severity-badge" id="cvRemainingEffBadge" style="background-color: #e0f2fe; color: #075985;">Yield Efficiency: 100.0%</span>
+              </div>
+
+              <!-- Maintenance Action Recommendation -->
+              <div style="margin-top: 14px; padding: 12px; background-color: var(--bg-subtle); border-left: 3px solid #047857; border-radius: 4px;" id="cvActionBox">
+                <span class="mono" style="font-size: 0.68rem; color: var(--ink-faint); font-weight: 700;">PRESCRIBED MAINTENANCE INTERVENTION:</span>
+                <p id="cvActionText" style="font-size: 0.78rem; color: var(--ink-main); margin-top: 4px; line-height: 1.45;">
+                  System operating at optimum nominal efficiency (99.4%). No intervention required. Routine inspection scheduled in 90 days.
+                </p>
+              </div>
+
+              <!-- Multi-class probability breakdown -->
+              <div style="margin-top: 16px;">
+                <span class="mono" style="font-size: 0.68rem; color: var(--ink-faint); font-weight: 700; display: block; margin-bottom: 8px;">
+                  Multi-Class Feature Probability Distribution:
+                </span>
+                <div id="cvProbList">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Model Benchmarking & Research Matrix -->
+    <section class="research-section" id="benchmark" aria-label="Machine learning benchmarks and validation">
+      <div class="section-head">
+        <h2>Algorithm Benchmark & Empirical Validation</h2>
+        <p>Comparative holdout testing (20% chronological test partition) across three algorithm families.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="benchmark-table">
+          <thead>
+            <tr>
+              <th>Target</th>
+              <th>Algorithm</th>
+              <th>Feature Set</th>
+              <th>MAE (MW)</th>
+              <th>RMSE (MW)</th>
+              <th>R² Score</th>
+              <th>Baseline Mean MAE</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Solar</strong></td>
+              <td>Ridge Linear Regression</td>
+              <td>Single Profile</td>
+              <td class="mono">3,456.94</td>
+              <td class="mono">5,380.60</td>
+              <td class="mono">0.9469</td>
+              <td class="mono">20,193.23</td>
+              <td><span class="mono" style="font-size:0.68rem; color:var(--ink-faint);">Linear</span></td>
+            </tr>
+            <tr>
+              <td><strong>Solar</strong></td>
+              <td>HistGradientBoosting</td>
+              <td>Single Profile</td>
+              <td class="mono">3,509.81</td>
+              <td class="mono">5,521.09</td>
+              <td class="mono">0.9441</td>
+              <td class="mono">20,193.23</td>
+              <td><span class="mono" style="font-size:0.68rem; color:var(--ink-faint);">GBDT</span></td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>Solar</strong></td>
+              <td><strong>Random Forest Regressor</strong></td>
+              <td>Single Profile (Deployed)</td>
+              <td class="mono"><strong>3,510.65</strong></td>
+              <td class="mono"><strong>5,680.98</strong></td>
+              <td class="mono"><strong>0.9408</strong></td>
+              <td class="mono">20,193.23</td>
+              <td><span class="tag-deployed">Active (Profile)</span></td>
+            </tr>
+            <tr class="highlight-row" style="background-color: #fff9ee;">
+              <td><strong>Solar</strong></td>
+              <td><strong>Random Forest (Weather-Driven)</strong></td>
+              <td>Meteorological (GHI, Temp, Clouds)</td>
+              <td class="mono"><strong>5,021.01</strong></td>
+              <td class="mono"><strong>7,448.72</strong></td>
+              <td class="mono"><strong>0.8982</strong></td>
+              <td class="mono">20,193.23</td>
+              <td><span class="tag-deployed" style="background:#b45309; color:#fff;">Active (Pillar 1)</span></td>
+            </tr>
+            <tr>
+              <td><strong>Solar</strong></td>
+              <td>Ridge Linear Regression (Weather)</td>
+              <td>Meteorological (GHI, Temp, Clouds)</td>
+              <td class="mono">4,051.03</td>
+              <td class="mono">5,901.49</td>
+              <td class="mono">0.9361</td>
+              <td class="mono">20,193.23</td>
+              <td><span class="tag-optimal">Optimal Weather R²</span></td>
+            </tr>
+            <tr>
+              <td><strong>Wind</strong></td>
+              <td>Ridge Linear Regression</td>
+              <td>Single Profile</td>
+              <td class="mono">790.97</td>
+              <td class="mono">978.20</td>
+              <td class="mono">0.9764</td>
+              <td class="mono">5,099.67</td>
+              <td><span class="mono" style="font-size:0.68rem; color:var(--ink-faint);">Linear</span></td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>Wind</strong></td>
+              <td><strong>Random Forest Regressor</strong></td>
+              <td>Single Profile (Deployed)</td>
+              <td class="mono"><strong>776.38</strong></td>
+              <td class="mono"><strong>952.90</strong></td>
+              <td class="mono"><strong>0.9776</strong></td>
+              <td class="mono">5,099.67</td>
+              <td><span class="tag-deployed">Active Model</span></td>
+            </tr>
+            <tr>
+              <td><strong>Wind</strong></td>
+              <td>HistGradientBoosting</td>
+              <td>Single Profile</td>
+              <td class="mono">775.64</td>
+              <td class="mono">947.21</td>
+              <td class="mono">0.9778</td>
+              <td class="mono">5,099.67</td>
+              <td><span class="tag-optimal">Optimal R²</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Engineering Specifications -->
+      <div class="spec-grid" id="methodology">
+        <div class="spec-card">
+          <h4>Data Engineering Specifications</h4>
+          <ul class="spec-list">
+            <li><span>Dataset Origin</span><span>Grid-India (NLDC) & Open-Meteo</span></li>
+            <li><span>Sampling Resolution</span><span>60-minute hourly (IST / UTC)</span></li>
+            <li><span>Chronological Split</span><span>80% Train / 20% Holdout Test</span></li>
+            <li><span>Clean Solar Records</span><span>12,984 observations</span></li>
+            <li><span>Clean Wind Records</span><span>12,984 observations</span></li>
+            <li><span>Lookahead Bias Mitigation</span><span>Strict temporal sequence, zero leakage</span></li>
+          </ul>
+        </div>
+        <div class="spec-card">
+          <h4>Model Hyperparameters & Architecture</h4>
+          <ul class="spec-list">
+            <li><span>Estimator Count (n_estimators)</span><span>100 Decision Trees</span></li>
+            <li><span>Leaf Regularization (min_samples_leaf)</span><span>2</span></li>
+            <li><span>Random State Seed</span><span>42</span></li>
+            <li><span>Model Persistence</span><span>Joblib (.pkl serialized)</span></li>
+            <li><span>Inference Engine</span><span>FastAPI / Uvicorn ASGI</span></li>
+            <li><span>Output Precision</span><span>2 decimal places (MW)</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Colophon & Academic Footer -->
+  <footer class="site-footer" id="colophon">
+    <div class="layout-container footer-grid">
+      <div class="footer-academic">
+        <strong>RenewableAI — Solar and Wind Energy Prediction System</strong>
+        <p>BTech Computer Science and Engineering Project</p>
+        <p style="color: var(--ink-faint); margin-top: 4px;">
+          Techno India University, Salt Lake, Kolkata, West Bengal, India
+        </p>
+        <p style="margin-top: 8px; font-family: var(--font-mono); font-size: 0.74rem;">
+        </p>
+      </div>
+      <div class="footer-copy">
+        <p>Dataset: Grid-India National Grid Time-Series & Open-Meteo (Open Access)</p>
+        <p>Stack: Python • FastAPI • Scikit-Learn • Pandas • HTML5 Canvas</p>
+        <p style="margin-top: 6px;">© <span id="year"></span> RenewableAI. Academic Use Only.</p>
+      </div>
     </div>
-    <!-- Footer End -->
+  </footer>
 
-
-    <!-- Back to Top -->
-    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top"><i class="bi bi-arrow-up"></i></a>
-
-
-    <!-- JavaScript Libraries -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="lib/wow/wow.min.js"></script>
-    <script src="lib/easing/easing.min.js"></script>
-    <script src="lib/waypoints/waypoints.min.js"></script>
-    <script src="lib/counterup/counterup.min.js"></script>
-    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
-    <script src="lib/isotope/isotope.pkgd.min.js"></script>
-    <script src="lib/lightbox/js/lightbox.min.js"></script>
-
-    <!-- Template Javascript -->
-    <script src="js/main.js"></script>
+  <script src="js/app.js?v=3.0"></script>
 </body>
 
 </html>

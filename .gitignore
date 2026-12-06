@@ -1,0 +1,25 @@
+# Virtual Environments
+.venv*/
+venv/
+env/
+ENV/
+
+# Python cache & artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.ipynb_checkpoints/
+
+# Raw large datasets (>100MB exceeds GitHub limits)
+time_series_60min_singleindex.csv
+
+# Compiled OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# IDE configs
+.vscode/
+.idea/

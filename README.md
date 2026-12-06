@@ -1,117 +1,127 @@
-<h1 align="center">
-SOLAR AND WIND ENERGY PREDICTION
-</h1>
+# RenewableAI — Solar & Wind Energy Prediction and Smart Grid Platform
 
-<p align="center">
-<a href="https://www.youtube.com/watch?v=BQPUwUDnKRE" target="_blank">Video Demo</a>
-</p>
+**RenewableAI** is an end-to-end machine learning, reinforcement learning, and computer vision platform for **All-India solar and wind power generation forecasting**, **battery energy storage (BESS) smart-grid dispatch**, and **photovoltaic panel defect inspection**.
 
-SOLAR AND WIND ENERGY PREDICTION using Machine and Deep Learning models
+Developed as a BTech Computer Science and Engineering project at **Techno India University, Salt Lake, Kolkata**.
 
+---
 
-   
-<!-- TABLE OF CONTENTS -->
-<details open="open">
-  <summary>Table of Contents</summary>
-  <ol>
-    <li>
-      <a href="#about-the-project">About The Project</a>
-      <ul>
-        <li><a href="#salient-features">Salient Features</a></li>
-       <li><a href="#built-with">Built With</a></li>
-        <li><a href="#compatible-platforms">Compatible Platforms</a></li>    
-      </ul>
-    </li>
-    <li>
-      <a href="#description">Description</a>
-      <ul>
-        <li><a href="#dataset">Dataset</a></li>
-        <li><a href="#data-preprocessing">Data Preprocessing</a></li>
-         <ul>
-            <li><a href="Removing Null Values">Removing Null Values</a></li>
-            <li><a href="Correlation analysis">Correlation analysis</a></li>
-            <li><a href="Feature Importance">Feature Importance</a></li>
-         </ul>
-      </ul>
-    </li>
-    <li>
-      <a href="#results">Results</a>
-    </li>
-    <li>
-      <a href="#navigating-the-website">Navigating the Website</a>
-    </li>
-    <li>
-      <a href="#team">Team</a>
-    </li>
-    
-  </ol>
-</details>
+## Core Architecture (4 Pillars)
 
-<!-- ABOUT THE PROJECT -->
-## About the project
-* Solar energy is one of several sustainable sources that is becoming increasingly important in the energy sector due to its potential to cut carbon emissions and counteract growing electricity prices. The main issue with solar energy is that it cannot be used due to the constantly shifting and unpredictable weather, cloud cover, climate, and seasons. As a result, solar energy generation varies. Therefore, resource planners and businesses are looking for models that take these uncertainties into account for the daily design and management of solar energy production, which could enable them to meet consumer demand and supply regardless of weather conditions.
-* Weather complexity makes accurate synthesis of wind output difficult, and commercial confidentiality means that historical data is frequently limited. We present and validate a model for simulating the hourly power output of wind farms located anywhere in the world.
+| Pillar | Module | Model / Method | Purpose |
+| :--- | :--- | :--- | :--- |
+| **1. Solar Weather AI** | `train_models.py`, `api.py` | Random Forest Regressor (`solar_weather_model.pkl`) & Profile RF (`solar_model.pkl`) | Forecasts All-India solar generation (MW) from GHI radiation, temperature, cloud cover, astronomical solar elevation, and IST time, or from capacity factor profiles. |
+| **2. Wind Regression** | `train_models.py`, `api.py` | Random Forest Regressor (`wind_model.pkl`) + IEC Power Curve | Forecasts All-India wind generation (MW) from wind capacity profiles or hub-height wind speed (`m/s`). |
+| **3. Smart Grid RL** | `smart_grid_rl.py`, `smart_grid_policy.json` | Tabular Q-Learning (`QLearningGridAgent`) in `SmartGridEnv` | Optimizes 24-hour 50 MWh / 15 MW BESS dispatch (`HOLD`, `CHARGE`, `DISCHARGE`, `PEAK_SHAVE`) under dynamic Time-of-Use tariffs. |
+| **4. Predictive Maintenance CV** | `solar_panel_cv.py`, `solar_cv_model.pkl` | Random Forest Classifier (`18` multi-spectral/gradient/patch features) | Classifies PV panels (`clean`, `dust`, `crack`, `hotspot`, `delamination`), renders anomaly bounding-box overlays, and prescribes maintenance actions. |
 
-### Salient Features
-Predicts real-time solar and wind energy. Accuracy, mean square error, root mean square error, mean absolute error are calculated for each algorithm and different hyperparameters and the best one is chosen.
+---
 
-### Compatible Platforms
-Laptops, Desktops and Tablet PCs
+## Dataset
 
-### Built With
+- **Grid-India (NLDC) Hourly Power System Data**: `12,984` hourly observations (Jan 2024 – Jun 2025, Mendeley Data DOI: `10.17632/y58jknpgs8.2`) covering All-India demand, solar capacity/generation, and wind capacity/generation.
+- **Open-Meteo Meteorological Data**: Historical hourly irradiance (`solar_radiation` GHI in W/m²), ambient `temperature` (°C), `cloud_cover` (%), and `wind_speed_100m_ms` across major Indian renewable energy hubs (Rajasthan, Gujarat, Karnataka, Tamil Nadu, and Madhya Pradesh).
+- **Cleaned Datasets**: `india_energy_hourly.csv` → preprocessed via `preprocess.py` and `preprocess_weather.py` into `solar_clean.csv`, `solar_weather_clean.csv`, and `wind_clean.csv` with a strict **chronological 80/20 train/test split** to prevent lookahead leakage.
 
-### Tech stack used
-* Frontend: HTML, CSS, Bootstrap
-* Backend: JavaScript, Python
-* Prediction models: ML/DL models
-* ML Models: Lasso Regression, Ridge Regression, Decision Tree, SVM, Random Forest
-* DL Model: LSTM
-* Concordium Used
+---
 
+## Model Benchmark Results
 
-## Description
-### Dataset 
-Data was collected from https://open-power-system-data.org/ which is a free open source platform with data on power systems for 37 European countries. But we chose to focus on a specific country, Germany, due to having the highest proportion of renewable energy than any other country(about 46 percent of its energy come from solar, wind, biomass) and hence it is a good indicator of where the rest of the world is headed. The data file contained about 16 variables like utc_time stamp,solar capacity,wind capacity,solar profile, wind profile,wind_onshore, wind_offshore profile.
+Evaluated on the chronological 20% holdout test set (`model_comparison_results.json`):
 
-### Data Preprocessing
-#### Removing null values
-1.For solar generation actual, wherever there is a null value, it has been filled with the value for a day before.For the first day of the month, since   there is no previous day value, it has been filled with 0 assuming there is no solar generation before 6 am.Then we replaced leftover Nan values with mean of the data of solar generation actual 
-2. For wind generation actual, wherever there is a null value, it has been filled with the mean value of the entire wind generation actual column.
+| Energy | Feature Set | Model | MAE (MW) | RMSE (MW) | R² | Baseline MAE (MW) |
+| :--- | :--- | :--- | ---: | ---: | ---: | ---: |
+| **Solar** | Direct Weather (GHI, Temp, Clouds, Elevation, Hour, Month) | **Random Forest Regressor** *(Deployed)* | 5,021.01 | 7,448.72 | 0.8982 | 20,193.23 |
+| **Solar** | Direct Weather (GHI, Temp, Clouds, Elevation, Hour, Month) | Ridge Linear Regression | 4,051.03 | 5,901.49 | 0.9361 | 20,193.23 |
+| **Solar** | Direct Weather (GHI, Temp, Clouds, Elevation, Hour, Month) | Gradient Boosting (HistGBDT) | 4,903.77 | 7,144.16 | 0.9064 | 20,193.23 |
+| **Solar** | Single Feature (`IN_solar_profile`) | Random Forest Regressor *(Deployed)* | 3,510.65 | 5,680.98 | 0.9408 | 20,193.23 |
+| **Solar** | Single Feature (`IN_solar_profile`) | Ridge Linear Regression | 3,456.94 | 5,380.60 | 0.9469 | 20,193.23 |
+| **Wind** | Single Feature (`IN_wind_profile`) | **Random Forest Regressor** *(Deployed)* | 776.38 | 952.90 | 0.9776 | 5,099.67 |
+| **Wind** | Single Feature (`IN_wind_profile`) | Gradient Boosting (HistGBDT) | 775.64 | 947.21 | 0.9778 | 5,099.67 |
+| **Wind** | Single Feature (`IN_wind_profile`) | Ridge Linear Regression | 790.97 | 978.20 | 0.9764 | 5,099.67 |
 
-#### Correlation analysis 
-It show that some features are more correlated to target variables. Solar profile is most correlated with solar generation output. In case of wind energy, wind profile, wind onshore profile, wind onshore generation followed by wind offshore profile and wind offshore generation.
+---
 
-![image](https://user-images.githubusercontent.com/87893594/211166795-6f554565-dee5-4d3d-8998-0795c909fd10.png)
+## Tech Stack
 
-#### Feature Importance
-Along with correlation analysis, feature importance was used to select the most appropriate features of our dataset for robust model training. Useless data must be removed for low bias. It is a technique that calculates the score of each input feature. The score indicates the importance of that feature. 
+- **Backend & ML**: Python, FastAPI, Uvicorn, Pydantic, Scikit-Learn, Pandas, NumPy, SciPy, Pillow, Joblib
+- **Frontend**: HTML5, CSS3, Bootstrap, Vanilla JavaScript (`website/`)
+- **Testing**: `unittest` + FastAPI `TestClient` (`test_system.py`)
 
-## Results
-We applied machine learning algorithms like Ridge and Lasso Regression, SVM, Random Forest, Decision Tree and LSTM on our data. We tested our models on various regression metrics like Accuracy, mean square error, root mean square error etc with  different hyperparameters. After considering these models, we found that SVM model was best suited for wind energy and Random forest for solar energy.Amongst Deep learning models, LSTM gave the best accuracy 0f about 98.2% for solar energy.
+---
 
-![WhatsApp Image 2023-01-08 at 12 51 55 PM](https://user-images.githubusercontent.com/74909133/211185941-6d9292c6-acee-476a-9dd6-467f804c80b5.jpeg)
-![WhatsApp Image 2023-01-08 at 12 51 55 PM (1)](https://user-images.githubusercontent.com/74909133/211185945-1c4de132-e170-4307-b1b0-94b7b6e4fef5.jpeg)
+## Project Structure
 
-![WhatsApp Image 2023-01-08 at 12 51 55 PM (2)](https://user-images.githubusercontent.com/74909133/211186083-d5179172-9220-4d6b-b62a-08490c9e6b7e.jpeg)
+```text
+SOLAR-AND-WIND-ENERGY-PREDICTION/
+├── api.py                         # FastAPI inference, RL dispatch, CV & analytics server
+├── run_backend.py                 # Backend launcher (http://localhost:8000)
+├── run_frontend.py                # Frontend static server (http://localhost:5500)
+├── preprocess.py                  # Cleans solar & wind time-series datasets
+├── preprocess_weather.py          # Enriches solar data with Open-Meteo & solar elevation
+├── train_models.py                # Trains solar, solar-weather, and wind Random Forests
+├── compare_models.py              # Benchmarks Ridge, HistGBDT, and Random Forest models
+├── smart_grid_rl.py               # Pillar 3: Q-Learning BESS smart grid environment & agent
+├── solar_panel_cv.py              # Pillar 4: PV panel defect classifier & heatmap generator
+├── test_system.py                 # Automated API & pillar verification suite
+├── requirements.txt               # Python dependencies
+├── model_comparison_results.json  # Saved benchmark metrics & historical trends
+├── smart_grid_policy.json         # Trained Q-table policy
+├── *.pkl                          # Serialized ML/CV models
+├── *.csv                          # Cleaned India hourly energy & weather datasets
+├── *.pdf                          # Academic project documentation reports
+└── website/                       # Web dashboard UI (HTML, CSS, JS, sample panel images)
+```
 
-<h6> LSTM graph showing true values and predicted values </h6>
+---
 
+## Quick Start
 
+### 1. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
 
+### 2. (Optional) Re-run Preprocessing, Training & Benchmarks
+Pre-trained `.pkl` models and `smart_grid_policy.json` are already included. To retrain from scratch:
+```bash
+python preprocess.py
+python preprocess_weather.py
+python train_models.py
+python compare_models.py
+python smart_grid_rl.py
+python solar_panel_cv.py
+```
 
+### 3. Start Backend & Frontend Servers
+Open two terminals in the project root:
 
-## Navigating the website
+**Terminal 1 — FastAPI Backend (`http://localhost:8000`):**
+```bash
+python run_backend.py
+```
+Interactive Swagger docs are available at `http://localhost:8000/docs`.
 
-<img width="1439" alt="cover page 1" src="https://user-images.githubusercontent.com/74909133/211185833-7900ed1d-5cef-4d75-b128-0e1953ec526d.png">
-<img width="1440" alt="cover page 2" src="https://user-images.githubusercontent.com/74909133/211185843-3c5464cd-8dbc-4c21-bac7-02035c74433d.png">
-<img width="1440" alt="solar predictor" src="https://user-images.githubusercontent.com/74909133/211185851-e1f6a5cb-2258-4bef-ae44-5aa2d266cc92.png">
-<img width="1439" alt="advantages of product" src="https://user-images.githubusercontent.com/74909133/211185852-9a6cc865-e25b-4e64-b2fa-603197d3117d.png">
-<img width="1440" alt="wind_predictor" src="https://user-images.githubusercontent.com/74909133/211185854-f65a083c-1ef2-4a82-b974-cde3e9249800.png">
+**Terminal 2 — Frontend Dashboard (`http://localhost:5500`):**
+```bash
+python run_frontend.py
+```
+Open `http://localhost:5500` in your browser.
 
+### 4. Run Verification Tests
+```bash
+python -m unittest test_system.py -v
+```
 
+---
 
-### Team
-- Mehak Aggarwal
-- Sonanshi Goel
-- Shambhavi Rai
-- Princy Singhal
+## Key API Endpoints
+
+- `GET /health` — Service & model readiness check
+- `POST /predict/solar` & `POST /predict/solar-weather` — Weather-driven or profile-based solar generation prediction (with nighttime physics guard)
+- `POST /predict/wind` — Wind generation prediction from capacity profile or hub-height wind speed (`m/s`)
+- `GET /analytics/model-comparison` & `GET /analytics/historical-trends` — Benchmark metrics and hourly/monthly generation trends
+- `POST /grid/simulate` — 24-hour Q-Learning BESS dispatch simulation
+- `POST /grid/dispatch-step` — Single-step real-time smart grid action recommendation
+- `GET /grid/benchmark` — RL vs. unmanaged vs. rule-based greedy dispatch comparison
+- `GET /cv/samples`, `POST /cv/inspect-panel`, `POST /cv/upload` — Solar panel defect classification & annotated anomaly heatmap generation

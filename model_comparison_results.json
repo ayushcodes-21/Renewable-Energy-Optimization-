@@ -1,0 +1,344 @@
+{
+  "region": "India (Grid-India / NLDC)",
+  "timezone": "IST (UTC+05:30)",
+  "records": 12984,
+  "comparison": [
+    {
+      "energy": "Solar",
+      "feature_set": "Single Feature (Profile Only)",
+      "model": "Ridge Linear Regression",
+      "features": [
+        "IN_solar_profile"
+      ],
+      "mae": 3456.94,
+      "rmse": 5380.6,
+      "r2": 0.9469,
+      "baseline_mae": 20193.23
+    },
+    {
+      "energy": "Solar",
+      "feature_set": "Single Feature (Profile Only)",
+      "model": "Gradient Boosting (HistGBDT)",
+      "features": [
+        "IN_solar_profile"
+      ],
+      "mae": 3509.81,
+      "rmse": 5521.09,
+      "r2": 0.9441,
+      "baseline_mae": 20193.23
+    },
+    {
+      "energy": "Solar",
+      "feature_set": "Single Feature (Profile Only)",
+      "model": "Random Forest Regressor",
+      "features": [
+        "IN_solar_profile"
+      ],
+      "mae": 3510.65,
+      "rmse": 5680.98,
+      "r2": 0.9408,
+      "baseline_mae": 20193.23,
+      "feature_importances": {
+        "IN_solar_profile": 1.0
+      }
+    },
+    {
+      "energy": "Solar",
+      "feature_set": "Profile + Engineered Temporal",
+      "model": "Ridge Linear Regression",
+      "features": [
+        "IN_solar_profile",
+        "hour_sin",
+        "hour_cos",
+        "month_sin",
+        "month_cos",
+        "dayofweek"
+      ],
+      "mae": 4294.5,
+      "rmse": 5936.36,
+      "r2": 0.9354,
+      "baseline_mae": 20193.23
+    },
+    {
+      "energy": "Solar",
+      "feature_set": "Profile + Engineered Temporal",
+      "model": "Gradient Boosting (HistGBDT)",
+      "features": [
+        "IN_solar_profile",
+        "hour_sin",
+        "hour_cos",
+        "month_sin",
+        "month_cos",
+        "dayofweek"
+      ],
+      "mae": 4408.66,
+      "rmse": 6908.77,
+      "r2": 0.9125,
+      "baseline_mae": 20193.23
+    },
+    {
+      "energy": "Solar",
+      "feature_set": "Profile + Engineered Temporal",
+      "model": "Random Forest Regressor",
+      "features": [
+        "IN_solar_profile",
+        "hour_sin",
+        "hour_cos",
+        "month_sin",
+        "month_cos",
+        "dayofweek"
+      ],
+      "mae": 4327.73,
+      "rmse": 6788.28,
+      "r2": 0.9155,
+      "baseline_mae": 20193.23,
+      "feature_importances": {
+        "IN_solar_profile": 0.9913,
+        "hour_sin": 0.0008,
+        "hour_cos": 0.0017,
+        "month_sin": 0.0029,
+        "month_cos": 0.0019,
+        "dayofweek": 0.0015
+      }
+    },
+    {
+      "energy": "Solar",
+      "feature_set": "Direct Meteorological Weather Data (GHI, Temp, Clouds)",
+      "model": "Ridge Linear Regression",
+      "features": [
+        "solar_radiation",
+        "temperature",
+        "cloud_cover",
+        "solar_elevation",
+        "hour",
+        "month"
+      ],
+      "mae": 4051.03,
+      "rmse": 5901.49,
+      "r2": 0.9361,
+      "baseline_mae": 20193.23
+    },
+    {
+      "energy": "Solar",
+      "feature_set": "Direct Meteorological Weather Data (GHI, Temp, Clouds)",
+      "model": "Gradient Boosting (HistGBDT)",
+      "features": [
+        "solar_radiation",
+        "temperature",
+        "cloud_cover",
+        "solar_elevation",
+        "hour",
+        "month"
+      ],
+      "mae": 4903.77,
+      "rmse": 7144.16,
+      "r2": 0.9064,
+      "baseline_mae": 20193.23
+    },
+    {
+      "energy": "Solar",
+      "feature_set": "Direct Meteorological Weather Data (GHI, Temp, Clouds)",
+      "model": "Random Forest Regressor (Weather-Driven)",
+      "features": [
+        "solar_radiation",
+        "temperature",
+        "cloud_cover",
+        "solar_elevation",
+        "hour",
+        "month"
+      ],
+      "mae": 5021.01,
+      "rmse": 7448.72,
+      "r2": 0.8982,
+      "baseline_mae": 20193.23,
+      "feature_importances": {
+        "solar_radiation": 0.7489,
+        "temperature": 0.0147,
+        "cloud_cover": 0.0168,
+        "solar_elevation": 0.1941,
+        "hour": 0.0181,
+        "month": 0.0074
+      }
+    },
+    {
+      "energy": "Wind",
+      "feature_set": "Single Feature (Profile Only)",
+      "model": "Ridge Linear Regression",
+      "features": [
+        "IN_wind_profile"
+      ],
+      "mae": 790.97,
+      "rmse": 978.2,
+      "r2": 0.9764,
+      "baseline_mae": 5099.67
+    },
+    {
+      "energy": "Wind",
+      "feature_set": "Single Feature (Profile Only)",
+      "model": "Gradient Boosting (HistGBDT)",
+      "features": [
+        "IN_wind_profile"
+      ],
+      "mae": 775.64,
+      "rmse": 947.21,
+      "r2": 0.9778,
+      "baseline_mae": 5099.67
+    },
+    {
+      "energy": "Wind",
+      "feature_set": "Single Feature (Profile Only)",
+      "model": "Random Forest Regressor",
+      "features": [
+        "IN_wind_profile"
+      ],
+      "mae": 776.38,
+      "rmse": 952.9,
+      "r2": 0.9776,
+      "baseline_mae": 5099.67,
+      "feature_importances": {
+        "IN_wind_profile": 1.0
+      }
+    },
+    {
+      "energy": "Wind",
+      "feature_set": "Profile + Engineered Temporal",
+      "model": "Ridge Linear Regression",
+      "features": [
+        "IN_wind_profile",
+        "hour_sin",
+        "hour_cos",
+        "month_sin",
+        "month_cos",
+        "dayofweek"
+      ],
+      "mae": 908.17,
+      "rmse": 1062.94,
+      "r2": 0.9721,
+      "baseline_mae": 5099.67
+    },
+    {
+      "energy": "Wind",
+      "feature_set": "Profile + Engineered Temporal",
+      "model": "Gradient Boosting (HistGBDT)",
+      "features": [
+        "IN_wind_profile",
+        "hour_sin",
+        "hour_cos",
+        "month_sin",
+        "month_cos",
+        "dayofweek"
+      ],
+      "mae": 933.38,
+      "rmse": 1090.97,
+      "r2": 0.9706,
+      "baseline_mae": 5099.67
+    },
+    {
+      "energy": "Wind",
+      "feature_set": "Profile + Engineered Temporal",
+      "model": "Random Forest Regressor",
+      "features": [
+        "IN_wind_profile",
+        "hour_sin",
+        "hour_cos",
+        "month_sin",
+        "month_cos",
+        "dayofweek"
+      ],
+      "mae": 911.35,
+      "rmse": 1063.84,
+      "r2": 0.9721,
+      "baseline_mae": 5099.67,
+      "feature_importances": {
+        "IN_wind_profile": 0.9989,
+        "hour_sin": 0.0001,
+        "hour_cos": 0.0001,
+        "month_sin": 0.0005,
+        "month_cos": 0.0002,
+        "dayofweek": 0.0001
+      }
+    }
+  ],
+  "historical_trends": {
+    "solar_hourly": {
+      "0": 443.12,
+      "1": 446.1,
+      "2": 488.28,
+      "3": 475.58,
+      "4": 476.89,
+      "5": 404.45,
+      "6": 1555.62,
+      "7": 8278.99,
+      "8": 21592.46,
+      "9": 34519.44,
+      "10": 43510.47,
+      "11": 47953.54,
+      "12": 48929.48,
+      "13": 47548.12,
+      "14": 43384.7,
+      "15": 35301.49,
+      "16": 23619.2,
+      "17": 10632.26,
+      "18": 2652.3,
+      "19": 755.62,
+      "20": 594.26,
+      "21": 502.06,
+      "22": 453.89,
+      "23": 462.78
+    },
+    "wind_hourly": {
+      "0": 10278.57,
+      "1": 10041.21,
+      "2": 9763.75,
+      "3": 9468.21,
+      "4": 9174.6,
+      "5": 8806.42,
+      "6": 8411.09,
+      "7": 7911.08,
+      "8": 7511.24,
+      "9": 7208.91,
+      "10": 7149.08,
+      "11": 7189.22,
+      "12": 7303.77,
+      "13": 7593.51,
+      "14": 8019.79,
+      "15": 8488.74,
+      "16": 8916.71,
+      "17": 9215.84,
+      "18": 9476.94,
+      "19": 9887.76,
+      "20": 10237.27,
+      "21": 10478.44,
+      "22": 10507.98,
+      "23": 10416.19
+    },
+    "solar_monthly": {
+      "1": 13276.42,
+      "2": 15956.51,
+      "3": 19157.65,
+      "4": 18373.73,
+      "5": 17349.24,
+      "6": 15789.98,
+      "7": 12640.36,
+      "8": 12339.79,
+      "9": 14352.02,
+      "10": 14682.45,
+      "11": 13918.1,
+      "12": 13673.74
+    },
+    "wind_monthly": {
+      "1": 6054.75,
+      "2": 6260.9,
+      "3": 5908.94,
+      "4": 6989.08,
+      "5": 11101.97,
+      "6": 15844.19,
+      "7": 17622.75,
+      "8": 12418.29,
+      "9": 11588.41,
+      "10": 3614.51,
+      "11": 3820.46,
+      "12": 7877.43
+    }
+  }
+}
